@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "trackerify": {
+      "command": "${user_config.mcp_server}",
+      "args": ["--agent", "${user_config.agent_name}"]
+    }
+  }
+}

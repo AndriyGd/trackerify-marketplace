@@ -1,0 +1,14 @@
+{
+  "name": "trackerify",
+  "owner": { "name": "AndriyGd", "url": "https://github.com/AndriyGd" },
+  "metadata": {
+    "description": "Claude Code plugins of Trackerify, a time tracker for people and AI agents."
+  },
+  "plugins": [
+    {
+      "name": "trackerify",
+      "source": "./plugins/trackerify",
+      "description": "Connects Trackerify's local MCP server and adds the hooks that start and stop an Agent's Time entry."
+    }
+  ]
+}

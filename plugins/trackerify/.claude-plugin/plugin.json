@@ -1,0 +1,34 @@
+{
+  "name": "trackerify",
+  "displayName": "Trackerify",
+  "version": "0.1.0",
+  "description": "An Agent tracks its own time in Trackerify: connects Trackerify's local MCP server, whose skill track-time says how to track, and adds the hooks that start and stop the Time entry.",
+  "author": {
+    "name": "AndriyGd",
+    "url": "https://github.com/AndriyGd"
+  },
+  "homepage": "https://github.com/AndriyGd/trackerify-marketplace",
+  "repository": "https://github.com/AndriyGd/trackerify-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "time-tracking",
+    "mcp",
+    "hooks"
+  ],
+  "userConfig": {
+    "mcp_server": {
+      "type": "file",
+      "title": "Trackerify MCP server",
+      "description": "The program trackerify-mcp (trackerify-mcp.exe on Windows) that lies beside Trackerify's own program. Settings > Agents > Copy connection settings shows its path.",
+      "required": true
+    },
+    "agent_name": {
+      "type": "string",
+      "title": "Agent name",
+      "description": "The name this Agent's time is tracked under. Use the same name wherever the same tool is connected.",
+      "default": "Claude Code",
+      "required": true
+    }
+  },
+  "icon": "./.claude-plugin/icon.png"
+}

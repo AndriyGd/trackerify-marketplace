@@ -1,0 +1,38 @@
+{
+  "description": "Keep the Agent's Time entry running while it works, and stop it when it asks a question with options, when its turn ends, when it is interrupted and when it hits a usage limit.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?!AskUserQuestion$|mcp__plugin_trackerify_trackerify__).+",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:trackerify:trackerify",
+            "tool": "keep_tracking",
+            "input": { "folder": "${cwd}" }
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [{ "type": "mcp_tool", "server": "plugin:trackerify:trackerify", "tool": "stop" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:trackerify:trackerify",
+            "tool": "keep_tracking",
+            "input": { "folder": "${cwd}" }
+          }
+        ]
+      }
+    ],
+    "Stop": [{ "hooks": [{ "type": "mcp_tool", "server": "plugin:trackerify:trackerify", "tool": "stop" }] }],
+    "StopFailure": [{ "hooks": [{ "type": "mcp_tool", "server": "plugin:trackerify:trackerify", "tool": "stop" }] }],
+    "Interrupt": [{ "hooks": [{ "type": "mcp_tool", "server": "plugin:trackerify:trackerify", "tool": "stop" }] }]
+  }
+}
